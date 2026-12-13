@@ -1,0 +1,278 @@
+:root {
+  --bg: #f3f7f9;
+  --card: #fff;
+  --tx: #12263a;
+  --mu: #56677a;
+  --bd: #dbe4ec;
+  --ac: #0b7a55;
+  --ac2: #0b3c5d;
+  --wa: #c2410c;
+  --bl: #2563eb;
+  --ok: #e3f6ec;
+  --al: #fff1e6;
+  --bt: #fff;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a24;
+    --card: #152633;
+    --tx: #e8f0f6;
+    --mu: #9db0c0;
+    --bd: #26394a;
+    --ac: #4ade9a;
+    --ac2: #7cc4ff;
+    --wa: #fb923c;
+    --bl: #7cc4ff;
+    --ok: #12392b;
+    --al: #3b2616;
+    --bt: #04281a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1a24;
+  --card: #152633;
+  --tx: #e8f0f6;
+  --mu: #9db0c0;
+  --bd: #26394a;
+  --ac: #4ade9a;
+  --ac2: #7cc4ff;
+  --wa: #fb923c;
+  --bl: #7cc4ff;
+  --ok: #12392b;
+  --al: #3b2616;
+  --bt: #04281a;
+  color-scheme: dark;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  font-size: 17px;
+  margin: 0;
+}
+
+h1 span {
+  color: var(--ac);
+}
+
+h2 {
+  font-size: 13px;
+  margin: 0 0 8px;
+  color: var(--mu);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sub {
+  font-size: 11px;
+  color: var(--mu);
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: var(--al);
+  color: var(--wa);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.g {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.c {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.k {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.u {
+  font-size: 12px;
+  color: var(--mu);
+  font-weight: 500;
+}
+
+.d {
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--ac);
+  font-weight: 600;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+  margin: 8px 0 2px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--ac);
+}
+
+select,
+button {
+  font: inherit;
+}
+
+select {
+  width: 100%;
+  padding: 7px;
+  border-radius: 8px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  color: var(--tx);
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--ac);
+  color: var(--bt);
+}
+
+button.s {
+  background: var(--bd);
+  color: var(--tx);
+}
+
+button.w {
+  background: var(--al);
+  color: var(--wa);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rec {
+  background: var(--ok);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+.al {
+  background: var(--al);
+  border-left: 4px solid var(--wa);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.log {
+  font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.log b {
+  color: var(--ac);
+}
+
+.m {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9;
+  padding: 14px;
+}
+
+.m.o {
+  display: flex;
+}
+
+.m > div {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 85vh;
+  overflow: auto;
+}
+
+pre {
+  white-space: pre-wrap;
+  font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.ft {
+  font-size: 11px;
+  color: var(--mu);
+  text-align: center;
+  padding: 6px 12px 18px;
+}
