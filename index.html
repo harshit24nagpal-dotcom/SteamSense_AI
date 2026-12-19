@@ -1,108 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SteamSense AI – Boiler Energy Copilot (simulated)</title>
-  <meta name="claude:search" content="Interactive simulator of an agentic AI copilot for an 8 TPH coal steam boiler. You move load and O2 sliders, inject fouling or an air leak, and approve the agent's recommendation. It shows efficiency, fuel cost, Scope-1 CO2, a 24 hour forecast and an auto-written report. Looks like an industrial energy-monitoring dashboard.">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SteamSense AI – Boiler Energy Copilot (simulated)</title>
+<meta name="claude:search" content="Interactive simulator of an agentic AI copilot for an 8 TPH coal steam boiler. You move load and O2 sliders, inject fouling or an air leak, and approve the agent's recommendation. It shows efficiency, fuel cost, Scope-1 CO2, a 24 hour forecast and an auto-written report. Looks like an industrial energy-monitoring dashboard.">
+<style>
+:root{--bg:#f2f5f8;--card:#fff;--bd:#d3dde7;--tx:#14202b;--mut:#587084;--ok:#0c8a58;--okbg:#e2f5ec;--warn:#b86b00;--bad:#c0341f;--badbg:#fdeae6;--acc:#ef3123;--b1:#d9531e;--b2:#1f9d6c;--btn:#e5ecf2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b26;--card:#16283a;--bd:#25405a;--tx:#e8eef4;--mut:#8fa6ba;--ok:#2fd08a;--okbg:#14402f;--warn:#f5a524;--bad:#ff7a66;--badbg:#4a1f1a;--btn:#223b52}}
+:root[data-theme="dark"]{--bg:#0f1b26;--card:#16283a;--bd:#25405a;--tx:#e8eef4;--mut:#8fa6ba;--ok:#2fd08a;--okbg:#14402f;--warn:#f5a524;--bad:#ff7a66;--badbg:#4a1f1a;--btn:#223b52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--bd);background:var(--card)}
+h1{font-size:18px;margin:0}h1 span{color:var(--ok)}
+.sub{font-size:11px;color:var(--mut)}
+.badge{font-size:10px;font-weight:700;padding:4px 8px;border-radius:5px;background:var(--badbg);color:var(--warn);white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:14px;display:grid;gap:12px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;min-width:0}
+.card h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.big{font-size:28px;font-weight:700}.big small{font-size:12px;font-weight:400;color:var(--mut)}
+.note{font-size:11px;color:var(--ok)}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 2px}
+input[type=range]{width:100%;accent-color:var(--ok)}
+button{font:inherit;font-weight:600;border:0;border-radius:6px;padding:7px 11px;cursor:pointer;background:var(--btn);color:var(--tx)}
+button.p{background:var(--ok);color:#fff}button.w{background:var(--badbg);color:var(--bad)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.box{border-radius:6px;padding:8px 10px;background:var(--okbg);font-size:13px}
+.box.bad{background:var(--badbg)}
+.box small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+.act{margin:0 0 5px}
+svg.ch{width:100%;height:120px;display:block}
+.bars{display:flex;align-items:flex-end;gap:2px;height:130px}
+.bars div{flex:1;display:flex;gap:1px;align-items:flex-end;height:100%}
+.bars i{flex:1;display:block}
+.lg{font-size:11px;color:var(--mut);margin-top:4px}
+pre{margin:0;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.log{max-height:150px;overflow:auto}
+.t{color:var(--mut)}.tg{font-weight:700}
+.foot{font-size:11px;color:var(--mut);text-align:center;padding:6px 10px 18px}
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>SteamSense <span>AI</span></h1>
-      <div class="sub">Agentic energy &amp; carbon copilot · Unit-2 boiler, 8 TPH coal</div>
-    </div>
-    <div class="badge">SIMULATED DATA</div>
-  </header>
-
-  <main>
-    <div class="row">
-      <div class="card">
-        <h2>Efficiency</h2>
-        <div class="big"><span id="k1">–</span> <small>%</small></div>
-        <div class="note" id="k1n"></div>
-      </div>
-      <div class="card">
-        <h2>Excess air</h2>
-        <div class="big"><span id="k2">–</span> <small>%</small></div>
-        <div class="note" id="k2n"></div>
-      </div>
-      <div class="card">
-        <h2>Fuel cost</h2>
-        <div class="big"><span id="k3">–</span> <small>₹/hr</small></div>
-        <div class="note" id="k3n"></div>
-      </div>
-      <div class="card">
-        <h2>Scope-1 CO₂</h2>
-        <div class="big"><span id="k4">–</span> <small>kg/hr</small></div>
-        <div class="note" id="k4n"></div>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="card">
-        <h2>Plant controls</h2>
-        <label>Steam load: <b id="lv">8.0</b> TPH</label>
-        <input id="load" type="range" min="4" max="10" step="0.5" value="8">
-        <label>Fuel: coal (fixed in this demo)</label>
-        <label>Operator O₂ setpoint: <b id="ov">6.5</b> %</label>
-        <input id="o2" type="range" min="2" max="9" step="0.1" value="6.5">
-        <div class="btns">
-          <button class="w" id="bf">Inject fouling</button>
-          <button class="w" id="bl">Inject air leak</button>
-          <button id="br">Reset</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>AI optimiser</h2>
-        <div class="box" id="rec"></div>
-        <div class="lg">Human-in-the-loop and advisory only: the agent never writes to controls without approval. Safety floors: O₂ ≥ 3.0 %, CO within limit.</div>
-        <div class="btns">
-          <button class="p" id="ap">Approve &amp; apply</button>
-          <button id="rp">Generate report</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Fault detection</h2>
-        <div id="fd"></div>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="card">
-        <h2>Boiler efficiency (%) · last 60 s</h2>
-        <svg class="ch" id="c1" viewBox="0 0 300 120" preserveAspectRatio="none"></svg>
-        <div class="lg">Dashed line: achievable optimum</div>
-      </div>
-      <div class="card">
-        <h2>Flue gas °C · measured vs expected</h2>
-        <svg class="ch" id="c2" viewBox="0 0 300 120" preserveAspectRatio="none"></svg>
-        <div class="lg"><span style="color:var(--b1)">■</span> measured · <span style="color:#3b82f6">■</span> expected from twin (alert if residual &gt; 15 °C)</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>24-hour CO₂ forecast (kg/h): current vs AI-optimised</h2>
-      <div class="bars" id="fc"></div>
-      <div class="lg" id="fcl"></div>
-    </div>
-
-    <div class="card">
-      <h2>Agent log · observe → diagnose → recommend → act → report</h2>
-      <div class="log"><pre id="lg"></pre></div>
-    </div>
-
-    <div class="card" id="rpc" hidden>
-      <h2>Auto-generated report</h2>
-      <pre id="rpt"></pre>
-    </div>
-  </main>
-
-  <div class="foot">Physics-based simulation (Siegert-style heat-loss model, illustrative coefficients). XGBoost, Isolation Forest and LSTM models are planned for the build phase.</div>
-
-  <script src="app.js"></script>
+<header>
+ <div><h1>SteamSense <span>AI</span></h1><div class="sub">Agentic energy &amp; carbon copilot · Unit-2 boiler, 8 TPH coal</div></div>
+ <div class="badge">SIMULATED DATA</div>
+</header>
+<main>
+ <div class="row">
+  <div class="card"><h2>Efficiency</h2><div class="big"><span id="k1">–</span> <small>%</small></div><div class="note" id="k1n"></div></div>
+  <div class="card"><h2>Excess air</h2><div class="big"><span id="k2">–</span> <small>%</small></div><div class="note" id="k2n"></div></div>
+  <div class="card"><h2>Fuel cost</h2><div class="big"><span id="k3">–</span> <small>₹/hr</small></div><div class="note" id="k3n"></div></div>
+  <div class="card"><h2>Scope-1 CO₂</h2><div class="big"><span id="k4">–</span> <small>kg/hr</small></div><div class="note" id="k4n"></div></div>
+ </div>
+ <div class="row">
+  <div class="card"><h2>Plant controls</h2>
+   <label>Steam load: <b id="lv">8.0</b> TPH</label><input id="load" type="range" min="4" max="10" step="0.5" value="8">
+   <label>Fuel: coal (fixed in this demo)</label>
+   <label>Operator O₂ setpoint: <b id="ov">6.5</b> %</label><input id="o2" type="range" min="2" max="9" step="0.1" value="6.5">
+   <div class="btns"><button class="w" id="bf">Inject fouling</button><button class="w" id="bl">Inject air leak</button><button id="br">Reset</button></div>
+  </div>
+  <div class="card"><h2>AI optimiser</h2><div class="box" id="rec"></div>
+   <div class="lg">Human-in-the-loop and advisory only: the agent never writes to controls without approval. Safety floors: O₂ ≥ 3.0 %, CO within limit.</div>
+   <div class="btns"><button class="p" id="ap">Approve &amp; apply</button><button id="rp">Generate report</button></div>
+  </div>
+  <div class="card"><h2>Fault detection</h2><div id="fd"></div></div>
+ </div>
+ <div class="row">
+  <div class="card"><h2>Boiler efficiency (%) · last 60 s</h2><svg class="ch" id="c1" viewBox="0 0 300 120" preserveAspectRatio="none"></svg><div class="lg">Dashed line: achievable optimum</div></div>
+  <div class="card"><h2>Flue gas °C · measured vs expected</h2><svg class="ch" id="c2" viewBox="0 0 300 120" preserveAspectRatio="none"></svg><div class="lg"><span style="color:var(--b1)">■</span> measured · <span style="color:#3b82f6">■</span> expected from twin (alert if residual &gt; 15 °C)</div></div>
+ </div>
+ <div class="card"><h2>24-hour CO₂ forecast (kg/h): current vs AI-optimised</h2><div class="bars" id="fc"></div>
+  <div class="lg" id="fcl"></div></div>
+ <div class="card"><h2>Agent log · observe → diagnose → recommend → act → report</h2><div class="log"><pre id="lg"></pre></div></div>
+ <div class="card" id="rpc" hidden><h2>Auto-generated report</h2><pre id="rpt"></pre></div>
+</main>
+<div class="foot">Physics-based simulation (Siegert-style heat-loss model, illustrative coefficients). XGBoost, Isolation Forest and LSTM models are planned for the build phase.</div>
+<script>
+const $=id=>document.getElementById(id);
+const C={cost:424.7,ef:96.0,hpt:2.443,hrs:6000,opt:3.5};
+const EA=o=>o/(21-o);
+const tfgOf=(l,f)=>180+4*(l-8)+30*f;
+function model(l,o,t){const dry=0.04444*(1+1.45*EA(o))*(t-30),rad=1.9*8/l,unb=1+Math.max(0,3-o)*1.5;return 100-(dry+5+rad+unb)}
+const fuel=(l,e)=>l*C.hpt/(e/100);
+const S={load:8,set:6.5,o2:6.5,foul:0,foulT:0,leak:0,leakT:0,h:[],lg:[],det:{f:false,l:false},done:[]};
+const pad=n=>String(n).padStart(2,"0");
+function log(tag,msg){const d=new Date();S.lg.push(`<span class="t">${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}</span> <span class="tg">${tag}</span> ${msg}`);if(S.lg.length>40)S.lg.shift();$("lg").innerHTML=S.lg.join("\n");$("lg").parentNode.scrollTop=1e6}
+function meas(){const t=tfgOf(S.load,S.foul)-6*S.leak+(Math.random()-.5)*1.6,o=S.o2+2*S.leak+(Math.random()-.5)*.06;return{t,o,e:model(S.load,o,t),x:tfgOf(S.load,0),ec:model(S.load,S.o2+2*S.leak,tfgOf(S.load,S.foul)-6*S.leak),oc:S.o2+2*S.leak}}
+function plan(m){const a=[];const fd=m.t-m.x>15,ld=m.o-S.o2>1;
+ if(fd)a.push({k:"soot",txt:`Soot-blow now (flue-temp residual +${(m.t-m.x).toFixed(0)} °C)`});
+ if(ld)a.push({k:"leak",txt:`Raise work order: air in-leakage (O₂ reads +${(m.o-S.o2).toFixed(1)} % vs damper-expected)`});
+ if(S.set>C.opt+.1)a.push({k:"o2",txt:`Ramp O₂ setpoint to ${C.opt.toFixed(1)} % (now ${S.set.toFixed(1)} %)`});
+ const eo=model(S.load,C.opt,x0(m)),fn=fuel(S.load,m.ec),fo=fuel(S.load,eo);
+ return{a,fd,ld,eo,sv:(fn-fo)*C.cost,co:(fn-fo)*C.ef}}
+const x0=m=>m.x;
+let cur=meas(),pl=plan(cur),lastRec="";
+function spark(id,ser,lo,hi,cols,dash){const W=300,H=120,sv=$(id);let s="";
+ ser.forEach((a,i)=>{if(dash&&dash[i]!=null){const y=H-(dash[i]-lo)/(hi-lo)*H;s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${cols[i]}" stroke-dasharray="4 3" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;return}
+ const p=a.map((v,j)=>`${(j/59*W).toFixed(1)},${(H-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*H).toFixed(1)}`).join(" ");
+ s+=`<polyline fill="none" stroke="${cols[i]}" stroke-width="2" vector-effect="non-scaling-stroke" points="${p}"/>`});sv.innerHTML=s}
+function forecast(){const mt=cur.t,b=[];let a=0,c=0,mx=0;for(let h=0;h<24;h++){const l=S.load*(0.9+0.2*Math.sin((h-6)/24*2*Math.PI));
+ const en=model(l,cur.oc,tfgOf(l,S.foul)-6*S.leak),eo=model(l,C.opt,tfgOf(l,0));const kn=fuel(l,en)*C.ef,ko=fuel(l,eo)*C.ef;a+=kn;c+=ko;mx=Math.max(mx,kn,ko);b.push([kn,ko])}
+ $("fc").innerHTML=b.map(v=>`<div><i style="height:${v[0]/mx*100}%;background:var(--b1)"></i><i style="height:${v[1]/mx*100}%;background:var(--b2)"></i></div>`).join("");
+ $("fcl").innerHTML=`<span style="color:var(--b1)">■</span> current operation · <span style="color:var(--b2)">■</span> AI-optimised · Forecast saving ${((a-c)/1000).toFixed(2)} t CO₂ over 24 h (baseline load-profile forecast; LSTM planned)`}
+function render(){const m=cur,p=pl,fn=fuel(S.load,m.ec),eo=p.eo;
+ $("k1").textContent=m.ec.toFixed(1);$("k1n").textContent=`Optimal ${eo.toFixed(1)} % (${eo-m.ec>=0?"+":""}${(eo-m.ec).toFixed(1)} pts)`;
+ $("k2").textContent=(EA(m.oc)*100).toFixed(0);$("k2n").textContent=`O₂ ${m.oc.toFixed(1)} % in flue gas`;
+ $("k3").textContent=Math.round(fn*C.cost).toLocaleString("en-IN");$("k3n").textContent=`Coal · ${fn.toFixed(1)} GJ/h`;
+ $("k4").textContent=Math.round(fn*C.ef).toLocaleString("en-IN");$("k4n").textContent="fossil CO₂ at current efficiency";
+ const ann=p.sv>15;let h;
+ if(!p.a.length&&!ann)h="Operating near optimum. No action needed.";
+ else{h=p.a.map(x=>`<div class="act">• ${x.txt}</div>`).join("")||"<div class=\"act\">• Hold current setpoints</div>";
+  h+=`<small>Saves ₹${Math.round(p.sv)}/hr · ${Math.round(p.co)} kg CO₂/hr<br>≈ ₹${(p.sv*C.hrs/1e5).toFixed(1)} lakh and ${(p.co*C.hrs/1000).toFixed(0)} t CO₂ per year (${C.hrs.toLocaleString("en-IN")} h)</small>`}
+ if(h!==lastRec){$("rec").innerHTML=h;lastRec=h}
+ $("ap").disabled=!p.a.length;
+ const f=$("fd");f.innerHTML=(!p.fd&&!p.ld)?`<div class="box">All systems normal<small>Residual within ±15 °C of model; O₂ matches damper position</small></div>`:
+  (p.fd?`<div class="box bad"><b>Fouling suspected</b><small>Flue gas ${(m.t-m.x).toFixed(0)} °C above model → heat-transfer surfaces losing efficiency</small></div>`:"")+(p.ld?`<div class="box bad" style="margin-top:6px"><b>Air in-leakage suspected</b><small>O₂ ${(m.o-S.o2).toFixed(1)} % above damper-expected value</small></div>`:"");
+ if(p.fd&&!S.det.f){log("DIAGNOSE","Flue-gas residual above 15 °C → fouling. Simulated best action: soot-blow + O₂ trim.");log("RECOMMEND","Soot-blow request raised, awaiting operator approval.")}
+ if(p.ld&&!S.det.l){log("DIAGNOSE","Measured O₂ above damper-expected → air in-leakage after the furnace.");log("RECOMMEND","Maintenance work order proposed, awaiting approval.")}
+ S.det={f:p.fd,l:p.ld}}
+function tick(){S.foul+=(S.foulT-S.foul)*.15;S.leak+=(S.leakT-S.leak)*.15;
+ S.o2+=Math.max(-.2,Math.min(.2,S.set-S.o2));
+ cur=meas();pl=plan(cur);S.h.push([cur.e,cur.t,cur.x,pl.eo]);if(S.h.length>60)S.h.shift();
+ const H=S.h;while(H.length<60)H.unshift(H[0]);
+ spark("c1",[H.map(r=>r[0]),null],77,86,["#2fa874","#8aa"],[null,pl.eo]);
+ spark("c2",[H.map(r=>r[1]),H.map(r=>r[2])],150,230,["#d9531e","#3b82f6"]);
+ render();if(S.t++%5==0)forecast()}
+S.t=0;
+$("load").oninput=e=>{S.load=+e.target.value;$("lv").textContent=S.load.toFixed(1);log("OBSERVE",`Steam load set to ${S.load.toFixed(1)} TPH`)};
+$("o2").oninput=e=>{S.set=+e.target.value;$("ov").textContent=S.set.toFixed(1);if(S.set<3)log("OBSERVE","O₂ setpoint below 3.0 % safety floor: unburnt carbon and CO would rise")};
+$("bf").onclick=()=>{S.foulT=1;log("OBSERVE","Fault injected: fouling of heat-transfer surfaces")};
+$("bl").onclick=()=>{S.leakT=1;log("OBSERVE","Fault injected: air in-leakage")};
+$("br").onclick=()=>{Object.assign(S,{foulT:0,leakT:0,foul:0,leak:0,set:6.5,o2:6.5,load:8,done:[]});$("o2").value=6.5;$("ov").textContent="6.5";$("load").value=8;$("lv").textContent="8.0";$("rpc").hidden=true;log("OBSERVE","Simulation reset to baseline")};
+$("ap").onclick=()=>{pl.a.forEach(x=>{if(x.k=="soot"){S.foulT=0;S.done.push("Soot-blow");log("ACT","Operator approved: soot-blow cycle started")}
+ if(x.k=="leak"){S.leakT=0;S.done.push("Air-leak work order");log("ACT","Operator approved: work order raised, leak sealed (simulated)")}
+ if(x.k=="o2"){S.set=C.opt;$("o2").value=C.opt;$("ov").textContent=C.opt.toFixed(1);S.done.push("O₂ trim to 3.5 %");log("ACT","Operator approved: O₂ ramping down to 3.5 % (floor 3.0 %)")}})};
+$("rp").onclick=()=>{const m=cur,fn=fuel(S.load,m.ec),p=pl;
+ $("rpt").textContent=["STEAMSENSE AI · ENERGY & SCOPE-1 SUMMARY (simulated data)","Unit-2 coal boiler · load "+S.load.toFixed(1)+" TPH",
+ "Efficiency: "+m.ec.toFixed(1)+" % (optimum "+p.eo.toFixed(1)+" %)","Fuel: "+fn.toFixed(1)+" GJ/h · ₹"+Math.round(fn*C.cost).toLocaleString("en-IN")+"/hr",
+ "Scope-1 CO₂: "+Math.round(fn*C.ef).toLocaleString("en-IN")+" kg/h","Active faults: "+(p.a.filter(x=>x.k!="o2").map(x=>x.k=="soot"?"fouling":"air in-leakage").join(", ")||"none"),
+ "Actions approved: "+(S.done.join(", ")||"none yet"),
+ "Potential if applied: ₹"+(p.sv*C.hrs/1e5).toFixed(1)+" lakh and "+(p.co*C.hrs/1000).toFixed(0)+" t CO₂ per year ("+C.hrs+" h)",
+ "Assumptions: coal ₹"+C.cost+"/GJ, "+C.ef+" kg CO₂/GJ, "+C.hpt+" GJ per tonne steam."].join("\n");
+ $("rpc").hidden=false;$("rpc").scrollIntoView({behavior:"smooth",block:"nearest"});log("REPORT","Energy and Scope-1 summary generated")};
+log("OBSERVE","Telemetry stream connected (simulated, 1 Hz)");
+for(let i=0;i<3;i++)tick();forecast();setInterval(tick,1000);
+</script>
 </body>
 </html>
