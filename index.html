@@ -3,92 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SteamSense AI – Boiler Energy &amp; Carbon Copilot</title>
-  <meta name="claude:search" content="SteamSense AI is a simulated industrial boiler dashboard. Watch live efficiency, flue gas temperature, fuel cost and CO2, inject faults like fouling or air leaks, let an AI agent recommend and apply setpoints, view a 24 hour emission forecast and generate a sustainability report. Resembles an energy management or digital twin dashboard.">
+  <title>SteamSense AI – Boiler Energy Copilot (simulated)</title>
+  <meta name="claude:search" content="Interactive simulator of an agentic AI copilot for an 8 TPH coal steam boiler. You move load and O2 sliders, inject fouling or an air leak, and approve the agent's recommendation. It shows efficiency, fuel cost, Scope-1 CO2, a 24 hour forecast and an auto-written report. Looks like an industrial energy-monitoring dashboard.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <div>
-      <h1>♨️ SteamSense <span>AI</span></h1>
-      <div class="sub">Agentic energy &amp; carbon copilot · Unit-2 Boiler, 10 TPH</div>
+      <h1>SteamSense <span>AI</span></h1>
+      <div class="sub">Agentic energy &amp; carbon copilot · Unit-2 boiler, 8 TPH coal</div>
     </div>
-    <span class="tag">SIMULATED DATA</span>
+    <div class="badge">SIMULATED DATA</div>
   </header>
 
   <main>
-    <div class="g" id="kpis"></div>
+    <div class="row">
+      <div class="card">
+        <h2>Efficiency</h2>
+        <div class="big"><span id="k1">–</span> <small>%</small></div>
+        <div class="note" id="k1n"></div>
+      </div>
+      <div class="card">
+        <h2>Excess air</h2>
+        <div class="big"><span id="k2">–</span> <small>%</small></div>
+        <div class="note" id="k2n"></div>
+      </div>
+      <div class="card">
+        <h2>Fuel cost</h2>
+        <div class="big"><span id="k3">–</span> <small>₹/hr</small></div>
+        <div class="note" id="k3n"></div>
+      </div>
+      <div class="card">
+        <h2>Scope-1 CO₂</h2>
+        <div class="big"><span id="k4">–</span> <small>kg/hr</small></div>
+        <div class="note" id="k4n"></div>
+      </div>
+    </div>
 
-    <div class="g">
-      <div class="c">
+    <div class="row">
+      <div class="card">
         <h2>Plant controls</h2>
-        <label>Steam load: <b id="lv"></b> TPH</label>
-        <input id="load" type="range" min="3" max="10" step="0.5" value="8">
-        <label>Fuel</label>
-        <select id="fuel">
-          <option value="coal">Coal</option>
-          <option value="bio">Biomass pellets</option>
-          <option value="gas">Natural gas</option>
-        </select>
-        <label>Operator O₂ setpoint: <b id="ov"></b> %</label>
-        <input id="o2" type="range" min="1.5" max="9" step="0.1" value="6.5">
-        <div class="row">
+        <label>Steam load: <b id="lv">8.0</b> TPH</label>
+        <input id="load" type="range" min="4" max="10" step="0.5" value="8">
+        <label>Fuel: coal (fixed in this demo)</label>
+        <label>Operator O₂ setpoint: <b id="ov">6.5</b> %</label>
+        <input id="o2" type="range" min="2" max="9" step="0.1" value="6.5">
+        <div class="btns">
           <button class="w" id="bf">Inject fouling</button>
           <button class="w" id="bl">Inject air leak</button>
-          <button class="s" id="br">Reset</button>
+          <button id="br">Reset</button>
         </div>
       </div>
 
-      <div class="c">
+      <div class="card">
         <h2>AI optimiser</h2>
-        <div id="rec"></div>
-        <div class="row">
-          <button id="ap">Approve &amp; apply</button>
-          <button class="s" id="rp">Generate report</button>
+        <div class="box" id="rec"></div>
+        <div class="lg">Human-in-the-loop and advisory only: the agent never writes to controls without approval. Safety floors: O₂ ≥ 3.0 %, CO within limit.</div>
+        <div class="btns">
+          <button class="p" id="ap">Approve &amp; apply</button>
+          <button id="rp">Generate report</button>
         </div>
       </div>
 
-      <div class="c">
+      <div class="card">
         <h2>Fault detection</h2>
-        <div id="alr"></div>
+        <div id="fd"></div>
       </div>
     </div>
 
-    <div class="g">
-      <div class="c">
+    <div class="row">
+      <div class="card">
         <h2>Boiler efficiency (%) · last 60 s</h2>
-        <svg id="c1" viewBox="0 0 300 100"></svg>
+        <svg class="ch" id="c1" viewBox="0 0 300 120" preserveAspectRatio="none"></svg>
+        <div class="lg">Dashed line: achievable optimum</div>
       </div>
-      <div class="c">
+      <div class="card">
         <h2>Flue gas °C · measured vs expected</h2>
-        <svg id="c2" viewBox="0 0 300 100"></svg>
+        <svg class="ch" id="c2" viewBox="0 0 300 120" preserveAspectRatio="none"></svg>
+        <div class="lg"><span style="color:var(--b1)">■</span> measured · <span style="color:#3b82f6">■</span> expected from twin (alert if residual &gt; 15 °C)</div>
       </div>
     </div>
 
-    <div class="c">
+    <div class="card">
       <h2>24-hour CO₂ forecast (kg/h): current vs AI-optimised</h2>
-      <svg id="c3" viewBox="0 0 600 130"></svg>
-      <div class="sub" id="fc"></div>
+      <div class="bars" id="fc"></div>
+      <div class="lg" id="fcl"></div>
     </div>
 
-    <div class="c">
+    <div class="card">
       <h2>Agent log · observe → diagnose → recommend → act → report</h2>
-      <div class="log" id="log"></div>
+      <div class="log"><pre id="lg"></pre></div>
+    </div>
+
+    <div class="card" id="rpc" hidden>
+      <h2>Auto-generated report</h2>
+      <pre id="rpt"></pre>
     </div>
   </main>
 
-  <div class="ft">Physics-based simulation with illustrative coefficients (Siegert-style loss model). ML models (XGBoost, Isolation Forest, LSTM) are planned for the build phase.</div>
-
-  <div class="m" id="md">
-    <div>
-      <h2>Sustainability report (auto-generated)</h2>
-      <pre id="rt"></pre>
-      <div class="row">
-        <button id="cp">Copy report</button>
-        <button class="s" id="cl">Close</button>
-      </div>
-    </div>
-  </div>
+  <div class="foot">Physics-based simulation (Siegert-style heat-loss model, illustrative coefficients). XGBoost, Isolation Forest and LSTM models are planned for the build phase.</div>
 
   <script src="app.js"></script>
 </body>
